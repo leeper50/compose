@@ -14,7 +14,7 @@ services:
       - /dev/net/tun:/dev/net/tun
     environment:
       HTTPPROXY: on
-      SERVER_COUNTRIES: ${countries:-}
+      SERVER_CITIES: ${cities:-}
       SOCKS5_ENABLED: on
       TZ: ${timezone:-UTC}
       VPN_SERVICE_PROVIDER: ${provider:-airvpn}
