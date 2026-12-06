@@ -91,7 +91,6 @@ services:
     volumes:
       - "/etc/docker/navidrome:/data:rw"
       - "/etc/localtime:/etc/localtime:ro"
-      - "/etc/timezone:/etc/timezone:ro"
       - "/mnt/data/Media/Music:/music:rw"
   seerr:
     environment:
