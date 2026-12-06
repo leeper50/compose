@@ -64,34 +64,6 @@ services:
     volumes:
       - /etc/docker/kavita:/kavita/config
       - /mnt/data/Media/Books:/books
-  navidrome:
-    environment:
-      ND_AGENTS: "lastfm,deezer,listenbrainz"
-      ND_BASEURL: https://mu.dellhplaptop.xyz
-      ND_ENABLEINSIGHTSCOLLECTOR: "${navi_analytics:-false}"
-      ND_LASTFM_APIKEY: ${lastfm_key:-}
-      ND_LASTFM_SECRET: ${lastfm_secret:-}
-      ND_LOGLEVEL: info
-    image: deluan/navidrome:0.65.0@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4
-    deploy:
-      labels:
-        homepage.group: Media Consumption
-        homepage.href: https://mu.dellhplaptop.xyz
-        homepage.icon: sh-navidrome.svg
-        homepage.name: Navidrome
-        release_notes: "https://github.com/navidrome/navidrome/releases"
-        traefik.enable: "true"
-        traefik.http.routers.navidrome.entryPoints: "https"
-        traefik.http.routers.navidrome.middlewares: "allowedIPs@file"
-        traefik.http.routers.navidrome.rule: "Host(`mu.dellhplaptop.xyz`)"
-        traefik.http.services.navidrome.loadbalancer.server.port: 4533
-    networks:
-      proxy:
-    user: 1000:1000
-    volumes:
-      - "/etc/docker/navidrome:/data:rw"
-      - "/etc/localtime:/etc/localtime:ro"
-      - "/mnt/data/Media/Music:/music:rw"
   seerr:
     environment:
       LOG_LEVEL: ${log_level:-warn}
