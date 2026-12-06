@@ -4,24 +4,6 @@ networks:
   socket-proxy:
     external: true
 services:
-  homepage:
-    environment:
-      TZ: ${timezone:-UTC}
-      HOMEPAGE_ALLOWED_HOSTS: home.dellhplaptop.xyz
-    image: ghcr.io/gethomepage/homepage:v2.9.1@sha256:62d91aa40aaa6ce04facb0d378d683f0b1e1b55c5d529153ecf589d87e5fd35e
-    deploy:
-      labels:
-        release_notes: "https://github.com/gethomepage/homepage/releases"
-        traefik.enable: "true"
-        traefik.http.routers.homepage.entryPoints: "https"
-        traefik.http.routers.homepage.middlewares: "localonly@file"
-        traefik.http.routers.homepage.rule: "Host(`home.dellhplaptop.xyz`)"
-        traefik.http.services.homepage.loadbalancer.server.port: 3000
-    networks:
-      proxy:
-      socket-proxy:
-    volumes:
-      - /etc/docker/homepage:/app/config:rw
   mywebsite:
     environment:
       BETTER_AUTH_SECRET: ${auth_secret:?}
