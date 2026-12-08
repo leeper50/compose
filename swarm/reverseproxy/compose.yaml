@@ -106,15 +106,15 @@ services:
       proxy:
       socket-proxy:
     ports:
-      - target: 8080
+      - target: 80
         published: 8080
         protocol: tcp
         mode: host
-      - target: 8443
+      - target: 443
         published: 8443
         protocol: tcp
         mode: host
-      - target: 8443
+      - target: 443
         published: 8443
         protocol: udp
         mode: host

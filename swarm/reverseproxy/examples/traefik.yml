@@ -26,7 +26,7 @@ certificatesResolvers:
 
 entryPoints:
   http:
-    address: :8080
+    address: :80
     http:
       aliasHeadersStrategy: keep
       redirections:
@@ -35,7 +35,7 @@ entryPoints:
           scheme: https
           permanent: true
   https:
-    address: :8443
+    address: :443
     http3: {}
     forwardedHeaders:
       insecure: false
