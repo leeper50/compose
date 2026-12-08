@@ -26,7 +26,7 @@ certificatesResolvers:
 
 entryPoints:
   http:
-    address: :80
+    address: :8080
     http:
       aliasHeadersStrategy: keep
       redirections:
@@ -35,7 +35,7 @@ entryPoints:
           scheme: https
           permanent: true
   https:
-    address: :443
+    address: :8443
     http3: {}
     forwardedHeaders:
       insecure: false
@@ -67,12 +67,6 @@ entryPoints:
         readTimeout: 600s
         idleTimeout: 600s
         writeTimeout: 600s
-  forgejo:
-    address: :2222
-  minecraft:
-    address: :25565
-  terraria:
-    address: :7777
 
 log:
   level: INFO
