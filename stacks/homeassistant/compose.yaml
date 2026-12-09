@@ -4,10 +4,6 @@ networks:
 services:
   homeassistant:
     container_name: homeassistant
-    depends_on:
-      zwave_js_ui:
-        condition: service_healthy
-        restart: true
     healthcheck:
       interval: 30s
       retries: 3
