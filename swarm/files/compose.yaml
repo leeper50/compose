@@ -13,7 +13,7 @@ services:
       timeout: 2s
       retries: 5
       start_period: 15s
-    image: copyparty/iv:1.20.28@sha256:a86fc70bcc8fbb84610f5fd59e09d849402447fe5711bfcbcb80d50692eef0dc
+    image: copyparty/iv:1.20.29@sha256:5efd894dea3d59b4a309d37b542a5f1dbb1e828dd9b834b9b185c0f7eeea1b2d
     deploy:
       labels:
         homepage.group: Files & Sharing
@@ -36,7 +36,7 @@ services:
       - /etc/docker/copyparty/conf:/cfg
       - /etc/docker/copyparty/files:/w
   privatebin:
-    image: privatebin/nginx-fpm-alpine:2.1.1@sha256:2e2674fa2f8b18a263fe5577841a6959c5954cd09b9a5476d80a422c277f5a1a
+    image: privatebin/nginx-fpm-alpine:2.1.1@sha256:432163f3560adcb2179a2d73a4f94c9665fa17d8e2f73ea98e895bd5a459c83d
     deploy:
       labels:
         homepage.group: Files & Sharing
@@ -71,7 +71,7 @@ services:
       MAX_FILE_SIZE: 10737418240
       NODE_ENV: production
       REDIS_HOST: send_valkey
-    image: registry.gitlab.com/timvisee/send:v3.5.1@sha256:81916194df6842dc2b905039f5a49a852af82ff343abca084068a6707b5653df
+    image: registry.gitlab.com/timvisee/send:v3.5.2@sha256:df7de33c9cdedc2cfd15500d739acfcd55f1f56bfd0d64bfcbe8098b7c34b0ae
     deploy:
       labels:
         homepage.group: Files & Sharing
@@ -92,7 +92,7 @@ services:
     volumes:
       - /etc/docker/send/app:/uploads
   send_valkey:
-    image: valkey/valkey:9.2.1@sha256:169567d6288e5f08aa141847c0c3e0864a32e727682ca6f052a20567c7103ef8
+    image: valkey/valkey:9.2.2@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91
     deploy:
       labels:
         release_notes: "https://github.com/valkey-io/valkey/releases"
