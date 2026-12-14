@@ -1,4 +1,4 @@
-# Reverse Proxy with SSO
+# Reverse Proxy
 
 This project contains a reverse proxy.
 

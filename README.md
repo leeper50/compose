@@ -3,19 +3,14 @@
 This repo contains standardized docker compose stacks to be deployed using [Komodo](https://komo.do).
 
 The heart of this project is the `swarm/reverseproxy` folder.
-It provides:
-- Traefik for declarative https routing for web facing services.
-- PocketID & TinyAuth for OAUTH, OIDC, and LDAP support for universal login and route protection.
-- A docker socket proxy so Traefik can read container labels without direct access to the docker socket.
+It provides traefik for declarative https routing for web facing services.
 
 All web facing stacks depend on an external network called `proxy`.
 This is used to connect services that provide an http website to traefik.
-The reverse proxy stack also depends on an external network called `socket-proxy`.
-These networks must be created before the stacks can run.
+The network must be created before the stacks can run.
 They need to be attachable overlay networks so that both swarm stacks and plain compose stacks can join them.
 You can run these commands to create the networks:
 - `docker network create -d overlay --attachable proxy`
-- `docker network create -d overlay --attachable socket-proxy`
 
 Stacks are split into two folders:
 - `swarm` contains stacks deployed to the docker swarm.

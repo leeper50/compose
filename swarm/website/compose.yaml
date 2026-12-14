@@ -1,8 +1,6 @@
 networks:
   proxy:
     external: true
-  socket-proxy:
-    external: true
 services:
   mywebsite:
     environment:
