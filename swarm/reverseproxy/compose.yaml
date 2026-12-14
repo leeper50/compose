@@ -17,7 +17,7 @@ services:
       start_period: 10s
       test: [ "CMD", "/app/pocket-id", "healthcheck" ]
       timeout: 5s
-    image: ghcr.io/pocket-id/pocket-id:v3.0.0@sha256:1245337d448f53626d7dad60babd8971360ffc1feef7950a49664b6ba69d7002
+    image: ghcr.io/pocket-id/pocket-id:v3.1.0@sha256:89d9e93bd17d938421e803efa8b36053586718e261dcb4417be010abb823d958
     deploy:
       labels:
         homepage.group: Access & Security
@@ -84,7 +84,7 @@ services:
     environment:
       CF_DNS_API_TOKEN: ${cf_dns_api_token:?}
       TRAEFIK_DASHBOARD_CREDENTIALS: ${TRAEFIK_DASHBOARD_CREDENTIALS:?}
-    image: traefik:v3.8.2@sha256:72627d0bb6cf903d5bf83bc5c7ed623172b1d1abc3dd750cc00fb8f6890fe531
+    image: traefik:v3.8.2@sha256:2726607832a1f9475c4b011547ccc27bba3d29bca70841696e46fd3f3cdaf267
     deploy:
       labels:
         homepage.group: Access & Security
