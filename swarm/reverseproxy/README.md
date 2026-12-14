@@ -1,31 +1,13 @@
 # Reverse Proxy with SSO
 
-This project contains a reverse proxy and a single sign-on application.
-
-PocketID is used to provide SSO functionality to applications that support OAuth or OIDC.
+This project contains a reverse proxy.
 
 Traefik is used to serve the web apps in this repository.
 As configured, it uses middlewares to allow only specific ip addresses with `allowedIPs` and `localonly`.
-Further restrictions to routes can use the `tinyauth` forward authentication middleware.
 
 ## Extra info
 
-### PocketID & Tinyauth
-
-PocketID is a very simple and secure OpenID and OAuth provider that uses passkeys instead of passwords.
-Tinyauth can restrict access to routes using PocketID's access controls.
-
-The official guide on how to integrate tinyauth with PocketID is available [here](https://tinyauth.app/docs/guides/pocket-id/).
-
-PocketID maintains a list of example configurations for applications [here](https://pocket-id.org/docs/client-examples).
-
-Apps you may want to integrate that are presenting in this repository include:
-- [Forgejo](https://pocket-id.org/docs/client-examples/forgejo) from the `forgejo` stack.
-- [FreshRSS](https://pocket-id.org/docs/client-examples/freshrss) from the `media` stack.
-- [Paperless-ngx](https://pocket-id.org/docs/client-examples/paperless-ngx) from the `paperlessngx` stack.
-
-
-### Traefik
+## Traefik
 
 The traefik container relies on a file, `traefik/traefik.yml` to provide
 some configuration options. The default configuration expects the following settings.
