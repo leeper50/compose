@@ -25,3 +25,16 @@ http:
     localonly:
       ipAllowList:
         <<: *localIPs
+tls:
+  options:
+    default:
+      minVersion: VersionTLS13
+      curvePreferences:
+        - X25519MLKEM768
+        - SecP256r1MLKEM768
+        - SecP384r1MLKEM1024
+        - MLKEM1024
+      sniStrict: true
+      alpnProtocols:
+        - h2
+        - http/1.1
