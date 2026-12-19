@@ -13,7 +13,7 @@ services:
       timeout: 2s
       retries: 5
       start_period: 15s
-    image: copyparty/iv:1.20.29@sha256:5efd894dea3d59b4a309d37b542a5f1dbb1e828dd9b834b9b185c0f7eeea1b2d
+    image: copyparty/iv:1.20.29@sha256:e3ff9b3fc3eff46fd8913773bc5577eb746ed9071c4a9d24ee877f2a056d5bdb
     deploy:
       labels:
         homepage.group: Files & Sharing
@@ -36,7 +36,7 @@ services:
       - /etc/docker/copyparty/conf:/cfg
       - /etc/docker/copyparty/files:/w
   privatebin:
-    image: privatebin/nginx-fpm-alpine:2.1.1@sha256:432163f3560adcb2179a2d73a4f94c9665fa17d8e2f73ea98e895bd5a459c83d
+    image: privatebin/nginx-fpm-alpine:2.1.1@sha256:a5be065b001c7c1c17d3fbc1dda69f4eb2563068f6ac58196f1d1115d442e0e2
     deploy:
       labels:
         homepage.group: Files & Sharing
